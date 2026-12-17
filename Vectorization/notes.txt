@@ -1,0 +1,67 @@
+What is vectorization?
+
+It is an ML preprocessig technique which converts sentences into vectors(numerical representations of sentence)
+
+1)Count Vectorizer
+2)Tf-Tdf Vectorizer
+
+Embeddings(Encoder only transformer architecture)
+
+It is an ML preprocessig technique which converts sentences into vectors based on word frequencies
+
+Example
+
+sentence
++ve
+-ve
+
+1)ML is an easy subject and it takes less time to learn the concepts - +ve 
+2)Vamshy is very gooood student - -ve
+3)India will beat SL easily if gambir was not the coach - +ve
+
+Steps 1:
+Collects the unique words from the entire sentence.
+
+Step 2:
+Sorts the words by ascending order
+
+Step 3:
+Creates new columns(based on unique values)
+
+Step 4:
+Assigns the values based on word frequencies(how many times that word present in a row)
+
+
+
+Syntax:
+from sklearn.feature_extractions.text import CountVectorizer
+vectorizer = CountVectorizer(
+    binary =True | False
+) it accepts only one column and it should be 1D and returns 2D
+
+if binary=True, Assigns values like onehotencoder(if word present in a document(row) assigns => 1)
+else 0
+If binary=False,
+Assigns the values based on word frequencies(how many times that word present in a row)
+
+
+TfIDFVectorizer
+
+Tf - Term frequency
+IDF - Inverse document frequency
+TfIDF = Tf * IDF
+
+Tf => out of all the words present in document(row) how many times that word is present(frequency of the word)
+Tf => frequencyof the word / total words in the document
+
+IDF => from the entire documents how many times that word is present(frequency of the word)
+IDF - log(
+    N / dt()
+    )
+N - total documents
+dt - from the entire documents how many times that word is present
+
+from sklearn.feature_extractions.text import TfIDFVectorizer
+
+vectorizer = TfIDFVectorizer() it accepts only one column(1D) and returns 2D array....................................
+
